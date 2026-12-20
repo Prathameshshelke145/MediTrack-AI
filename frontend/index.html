@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7ef">
+    <meta name="description" content="Upload private PDFs, review report insights, and compare source-cited readings.">
+    <title>Documents | MediTrack AI</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+      <symbol id="icon-report" viewBox="0 0 24 24">
+        <path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5m-5 4h5"/>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 10a8 8 0 1 0-1.7 7M20 4v6h-6"/>
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <header class="app-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="./" aria-label="MediTrack AI home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MediTrack<span class="brand-ai">AI</span>
+        </a>
+        <nav class="account-nav" aria-label="Workspace">
+          <a id="documents-link" href="./">Documents</a>
+          <a id="samples-link" href="?view=insights">Report Insights</a>
+          <button type="button" id="logout" class="connection" hidden>Sign out</button>
+        </nav>
+      </div>
+    </header>
+    <main id="workspace" class="shell">
+      <p id="account-message" class="account-message muted" role="status"></p>
+      <section id="documents-intro" class="intro" aria-labelledby="documents-title" hidden>
+        <div>
+          <h1 id="documents-title">Your documents</h1>
+          <p>Upload and download your private PDF reports.</p>
+        </div>
+        <div class="intro-note">
+          <svg class="icon" aria-hidden="true"><use href="#icon-report"></use></svg>
+          <div><strong>Private library</strong><span>Only your account can access your files.</span></div>
+        </div>
+      </section>
+      <section id="insights-intro" class="intro" aria-labelledby="insights-title" hidden>
+        <div>
+          <h1 id="insights-title">Report Insights</h1>
+          <p>Review key readings and compare your uploaded reports.</p>
+        </div>
+      </section>
+
+      <section id="login-panel" class="panel account-panel" aria-labelledby="login-title" hidden>
+        <h2 id="login-title">Sign in</h2>
+        <p>Use a demo account with synthetic reports.</p>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" required maxlength="254">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+          <button type="submit" class="primary">Sign in</button>
+          <p id="login-status" class="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <div id="private-library" class="private-grid" hidden>
+        <section id="upload-panel" class="panel account-panel" aria-labelledby="upload-title">
+          <h2 id="upload-title">Upload a PDF</h2>
+          <form id="upload-form">
+            <label for="pdf-file">PDF document</label>
+            <input id="pdf-file" name="file" type="file" accept=".pdf,application/pdf" aria-describedby="upload-hint" required>
+            <p id="upload-hint">Use a text-based PDF.</p>
+            <button type="submit" class="primary">Upload PDF</button>
+            <p id="upload-status" class="form-status" role="status"></p>
+            <a id="uploaded-insights" href="?view=insights" hidden>Open in Report Insights</a>
+          </form>
+        </section>
+
+        <section class="panel account-panel report-library" aria-labelledby="files-title">
+          <header class="library-heading">
+            <div>
+              <h2 id="files-title" tabindex="-1">Uploaded documents</h2>
+              <p id="files-status" class="muted" role="status"></p>
+              <p id="delete-status" class="form-status" role="status"></p>
+            </div>
+            <div id="compare-tools" class="compare-tools" hidden>
+              <span id="selection-status" class="muted" role="status">0 selected</span>
+              <button type="button" id="compare-reports" class="primary" disabled>Compare reports</button>
+            </div>
+            <button type="button" id="summarize-documents" class="primary summary-action" disabled>Summarize documents</button>
+          </header>
+          <ul id="uploaded-files" class="uploaded-list"></ul>
+          <button type="button" id="retry-files" class="subtle" hidden>Reload documents</button>
+        </section>
+
+        <section id="documents-summary" class="panel account-panel analysis-panel" aria-labelledby="documents-summary-title" hidden>
+          <header class="library-heading">
+            <div>
+              <h2 id="documents-summary-title" tabindex="-1">Document summary</h2>
+              <p class="muted">Key findings and measured values from your uploaded reports.</p>
+            </div>
+          </header>
+          <p id="documents-summary-status" class="form-status" role="status"></p>
+          <section id="documents-summary-overview" class="summary-overview" aria-labelledby="summary-overview-title" hidden>
+            <h3 id="summary-overview-title">Across your reports</h3>
+            <p id="summary-overview-status"></p>
+            <ul id="summary-overview-findings" class="analysis-findings"></ul>
+          </section>
+          <div id="documents-summary-reports" class="summary-reports"></div>
+        </section>
+
+        <section id="document-analysis" class="panel account-panel analysis-panel" aria-labelledby="analysis-file-title" hidden>
+          <h2 id="analysis-file-title" tabindex="-1"></h2>
+          <p id="extraction-status" class="form-status" role="status"></p>
+          <button type="button" id="retry-extraction" class="subtle" hidden>Retry text extraction</button>
+          <div id="analysis-content" hidden>
+            <section id="reading-section" aria-labelledby="reading-heading" hidden>
+              <h3 id="reading-heading">Key readings</h3>
+              <p id="reading-status" class="muted"></p>
+              <ul id="report-readings" class="reading-list"></ul>
+            </section>
+            <div class="analysis-sections">
+              <section aria-labelledby="analysis-heading">
+                <h3 id="analysis-heading" tabindex="-1">Report summary</h3>
+                <p id="analysis-disclosure">This sends the extracted text to Google Gemini. Use synthetic reports for testing.</p>
+                <button type="button" id="analyze-file" class="primary">Send to Gemini and analyze</button>
+                <p id="analysis-status" class="form-status" role="status"></p>
+                <div id="analysis-result" hidden>
+                  <ul id="analysis-findings" class="analysis-findings"></ul>
+                  <p id="analysis-model" class="muted"></p>
+                  <p class="muted">Educational explanation, not a diagnosis or treatment recommendation.</p>
+                </div>
+              </section>
+              <section aria-labelledby="extracted-heading">
+                <h3 id="extracted-heading">Source pages</h3>
+                <div id="extracted-pages" class="extracted-pages"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="comparison" class="panel account-panel analysis-panel" aria-labelledby="comparison-title" hidden>
+          <header class="library-heading comparison-heading">
+            <h2 id="comparison-title" tabindex="-1">Report comparison</h2>
+            <button type="button" id="print-comparison" class="subtle">Print / save PDF</button>
+          </header>
+          <p id="comparison-status" class="muted" role="status"></p>
+          <div id="comparison-content" hidden>
+            <h3>Source documents</h3>
+            <ol id="comparison-sources" class="comparison-sources"></ol>
+            <ul id="comparison-cards" class="comparison-cards"></ul>
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <caption class="visually-hidden">Reading values grouped by matching test name and measurement unit</caption>
+                <thead><tr><th scope="col">Source</th><th scope="col">Result</th><th scope="col">Reference range</th><th scope="col">Reported flag</th><th scope="col">Page</th></tr></thead>
+              </table>
+            </div>
+            <p class="comparison-note">Measurements are grouped only when their printed test names and units match. No units are converted, and no missing flags are inferred. Verify results against the original PDFs before clinical use.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="workspace-footer">
+        <span>MediTrack AI</span>
+        <button type="button" id="check-again" class="connection">
+          <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+          <span id="connection-status" role="status">Checking local services…</span>
+        </button>
+      </footer>
+    </main>
+    <dialog id="delete-dialog" class="panel account-panel" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <h2 id="delete-title">Delete document?</h2>
+      <p id="delete-description"></p>
+      <form method="dialog" class="dialog-actions">
+        <button value="cancel" class="subtle" autofocus>Cancel</button>
+        <button value="delete" class="danger-button danger-solid">Delete document</button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "meditrack-ai",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev:api": "npm run dev --workspace backend",
+    "dev:web": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "test": "npm test --workspace backend && node --test frontend/js/comparison.test.js",
+    "seed:demo": "npm run seed:demo --workspace backend"
+  }
+}
