@@ -7,7 +7,7 @@ Private PDF report storage and source-cited reading support for reviewing synthe
 [![MongoDB](https://img.shields.io/badge/MongoDB-GridFS-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/docs/manual/core/gridfs/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 
-> **Important:** This is a prototype and an information tool, not a diagnostic or treatment system. Use the included synthetic PDFs for local testing. Do not upload real patient records.
+
 
 ## Project Overview
 
